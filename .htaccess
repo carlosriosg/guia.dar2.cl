@@ -26,3 +26,10 @@ CGIPassAuth on
 <IfModule mod_setenvif.c>
   SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
 </IfModule>
+
+# ─── Bloqueo de indexación (entorno de prueba) ────────────────────────
+# noindex + nofollow en todas las respuestas: saca del índice las URLs ya
+# rastreadas y evita que Google las indexe de nuevo (refuerzo del robots.txt).
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
