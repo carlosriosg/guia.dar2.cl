@@ -28,8 +28,9 @@ CGIPassAuth on
 </IfModule>
 
 # ─── Bloqueo de indexación (entorno de prueba) ────────────────────────
-# noindex + nofollow en todas las respuestas: saca del índice las URLs ya
-# rastreadas y evita que Google las indexe de nuevo (refuerzo del robots.txt).
+# noindex + nofollow en todas las respuestas. robots.txt permite el rastreo
+# a propósito para que Google pueda leer esta cabecera y el meta robots;
+# si se bloquea el rastreo, Google puede indexar la URL sin ver el noindex.
 <IfModule mod_headers.c>
-  Header set X-Robots-Tag "noindex, nofollow"
+  Header always set X-Robots-Tag "noindex, nofollow"
 </IfModule>

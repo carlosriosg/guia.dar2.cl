@@ -1,5 +1,9 @@
 # robots.txt para guia.dar2.cl
-# Entorno de PRUEBA: no queremos que ningún buscador ni IA lo rastree o indexe.
-
+# Entorno de PRUEBA: no debe indexarse en buscadores.
+#
+# Permitimos el rastreo para que Google pueda LEER el noindex que se sirve
+# por X-Robots-Tag (.htaccess) y por <meta name="robots"> en index.html.
+# Con Disallow: / Google no puede ver esas señales y puede indexar la URL
+# igualmente (aviso "Indexed, though blocked by robots.txt").
 User-agent: *
-Disallow: /
+Allow: /
